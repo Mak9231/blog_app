@@ -1,0 +1,30 @@
+<h1>Créer un nouvel article</h1>
+
+<%= form_with model: @article, url: articles_path, method: :post, local: true do |form| %>
+  <% if @article.errors.any? %>
+    <div class="alert alert-danger">
+      <h2><%= pluralize(@article.errors.count, "erreur") %> trouvée(s) :</h2>
+      <ul>
+        <% @article.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= form.label :title, "Titre" %>
+    <%= form.text_field :title, required: true, minlength: 5 %>
+  </div>
+
+  <div>
+    <%= form.label :content, "Contenu" %>
+    <%= form.text_area :content, required: true %>
+  </div>
+
+  <div>
+    <%= form.submit "Créer", class: "btn btn-primary" %>
+  </div>
+<% end %>
+
+<%= link_to "Retour", articles_path, class: "btn btn-secondary" %>

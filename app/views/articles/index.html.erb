@@ -1,0 +1,11 @@
+<div class="container">
+  <h1>Articles</h1>
+  <turbo-frame id="articles_list">
+    <%= render @articles %>
+  </turbo-frame>
+  <% if user_signed_in? %>
+  <%= link_to 'Nouvel Article', new_article_path %>
+<% end %>
+</div>
+
+<div id="app"></div>
